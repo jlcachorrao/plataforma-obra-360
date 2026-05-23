@@ -1,0 +1,31 @@
+{
+  "name": "plataforma-obra-360",
+  "version": "1.0.0",
+  "description": "Prototipo full-stack para controle inteligente de perdas de materiais na construcao civil.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run api\" \"npm run web\"",
+    "api": "node server/index.js",
+    "web": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "node --check server/index.js && node --check server/data.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "lucide-react": "^0.468.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-qr-code": "^2.0.15",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  }
+}
