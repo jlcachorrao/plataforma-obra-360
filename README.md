@@ -125,3 +125,47 @@ Depois do deploy, teste:
 
 - `https://seu-projeto.vercel.app`
 - `https://seu-projeto.vercel.app/api/health`
+
+## Deploy da Versão 2 na Vercel
+
+A Versão 2 adiciona a aba `Evolução da Obra`, com cronograma físico, filtros, atualização de progresso, gráfico planejado x real e causas de atraso ligadas a materiais.
+
+### Rodar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+Abra:
+
+- Front-end: `http://127.0.0.1:5173`
+- API local: `http://localhost:3333/api/health`
+
+### Testar o build antes do deploy
+
+```bash
+npm run build
+```
+
+Esse comando deve gerar a pasta `dist` sem erros. O projeto não depende de variáveis de ambiente obrigatórias para rodar na Vercel.
+
+### Enviar alterações para o GitHub
+
+```bash
+git add .
+git commit -m "feat: adiciona painel de evolução da obra"
+git push origin main
+```
+
+Após o push para a branch conectada à Vercel, o deploy deve iniciar automaticamente no painel da Vercel. Quando finalizar, teste:
+
+- `https://seu-projeto.vercel.app`
+- `https://seu-projeto.vercel.app/api/health`
+
+### Observações da V2
+
+- A atualização de progresso das etapas usa estado local e `localStorage`, mantendo o MVP simples para apresentação.
+- Os dados de cronograma ficam em `src/progressData.js`.
+- O dashboard principal mostra um resumo da evolução e leva para a nova aba.
+- Como o banco ainda é simulado, dados do backend podem reiniciar em deploys ou cold starts da Vercel.
